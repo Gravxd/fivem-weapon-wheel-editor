@@ -9,7 +9,27 @@ It is a single HTML file that runs entirely on your PC. Nothing is uploaded, and
 1. Download `weapon-wheel-editor.html` from the [latest release](../../releases/latest).
 2. Open it in Chrome, Edge, Firefox or Safari (any recent version).
 3. Drop your `hud.gfx` in. Optionally drop `hud.ytd` in as well to preview the game's own icons.
-4. Make your changes and click **Download hud.gfx**, then stream it from your resource as normal.
+4. Make your changes and click **Download hud.gfx**, then stream it from a resource (see below).
+
+## Streaming `hud.gfx` in FiveM
+
+Create a resource (for example `weapon_icons`) in your server's `resources` folder with this layout:
+
+```text
+weapon_icons/
+├── fxmanifest.lua
+└── stream/
+    └── hud.gfx
+```
+
+`fxmanifest.lua`:
+
+```lua
+fx_version 'cerulean'
+game 'gta5'
+```
+
+Add `ensure weapon_icons` to your `server.cfg` and restart your server. Make sure no other resource is already streaming `hud.gfx` — if one is, edit that file instead.
 
 ## How it works
 
