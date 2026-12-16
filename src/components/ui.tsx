@@ -9,7 +9,7 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 
 const VARIANTS = {
   default: 'border-line-bright bg-surface-2 text-foreground hover:border-muted hover:bg-line',
-  primary: 'border-transparent bg-accent/40 text-foreground hover:bg-accent/60',
+  primary: 'border-accent/40 bg-accent-dim text-accent hover:border-accent/70 hover:bg-accent/15',
   danger: 'border-red-900/60 bg-red-950/40 text-red-300 hover:border-red-700 hover:bg-red-950/70',
   ghost: 'border-transparent bg-transparent text-muted hover:border-line hover:text-foreground',
 };
@@ -39,10 +39,10 @@ export function Badge({ children, tone = 'default', className }: {
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded border px-1.5 py-0.5 text-[11px] font-semibold leading-4 tracking-normal',
-        tone === 'accent' && 'border-accent/30 bg-accent-dim text-tertiary',
+        'inline-flex items-center rounded border px-1.5 py-px text-[10px] font-medium leading-4',
+        tone === 'accent' && 'border-accent/30 bg-accent-dim text-accent',
         tone === 'warn' && 'border-amber-900/60 bg-amber-950/40 text-amber-300',
-        tone === 'default' && 'border-line-bright bg-surface-2 text-foreground/85',
+        tone === 'default' && 'border-line-bright bg-surface-2 text-muted',
         className,
       )}
     >

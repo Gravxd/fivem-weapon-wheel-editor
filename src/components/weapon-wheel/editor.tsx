@@ -92,7 +92,7 @@ export function Editor({ weapons, slots, working, onAdd, onClose }: {
                   className={cn(
                     'flex cursor-pointer items-center gap-2 rounded-md border px-2.5 py-2 text-xs transition-colors',
                     wedges.includes(slot.name)
-                      ? 'border-accent/50 bg-accent-dim text-tertiary'
+                      ? 'border-accent/50 bg-accent-dim text-accent'
                       : 'border-line bg-surface-2 text-muted hover:border-line-bright',
                   )}
                 >

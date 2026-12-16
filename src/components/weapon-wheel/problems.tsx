@@ -20,7 +20,7 @@ export function Problems({ problems, onFix, onCompare }: {
   if (!problems.length) {
     return (
       <p className="flex items-center gap-2 rounded-lg border border-line bg-surface px-4 py-3 text-xs text-muted">
-        <ShieldCheck className="size-4 text-tertiary" aria-hidden />
+        <ShieldCheck className="size-4 text-accent" aria-hidden />
         No issues found.
       </p>
     );

@@ -2,48 +2,65 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@font-face {
+  font-family: "Satoshi";
+  src: url("./fonts/Satoshi-900.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 html {
   scrollbar-gutter: stable;
 }
 
 :root {
-  --background: #11131c;
-  --foreground: #f1f1e4;
+  --background: #08090c;
+  --foreground: #f2f4f8;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
-  --color-surface: #161a25;
-  --color-surface-2: #1c202e;
-  --color-line: #282a33;
-  --color-line-bright: #3a3c43;
-  --color-muted: #9ea4bd;
-  --color-accent: #f40552;
-  --color-accent-dim: #2a1222;
-  --color-tertiary: #ff75ac;
+  --color-surface: #0f1117;
+  --color-surface-2: #151922;
+  --color-line: #1f2430;
+  --color-line-bright: #2e3545;
+  --color-muted: #9da6b5;
+  --color-accent: #7dd3a8;
+  --color-accent-dim: #152821;
 
-  --font-sans: "Helvetica Now Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-display: "Helvetica Now Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-brand: "Satoshi", "Inter", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
 }
 
 body {
   min-height: 100vh;
-  background: var(--background);
+  background-color: var(--background);
+  background-image:
+    radial-gradient(60% 38% at 50% -6%, rgba(125, 211, 168, 0.08), transparent 72%),
+    radial-gradient(40% 30% at 85% 6%, rgba(124, 92, 255, 0.07), transparent 70%);
+  background-repeat: no-repeat;
   color: var(--foreground);
   font-family: var(--font-sans);
-  letter-spacing: -0.01em;
-  -webkit-font-smoothing: antialiased;
+  -webkit-font-smoothing: subpixel-antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.font-brand {
+  font-family: var(--font-brand);
+  font-weight: 900;
+  letter-spacing: -0.025em;
 }
 
 ::selection {
-  background: rgb(244 5 82 / 0.4);
+  background: rgb(125 211 168 / 0.28);
 }
 
 * {
-  scrollbar-color: rgb(158 164 189 / 0.4) transparent;
+  scrollbar-color: rgb(157 166 181 / 0.35) transparent;
 }
 
 button:not(:disabled),
@@ -57,10 +74,10 @@ button:disabled {
 }
 
 .checkerboard {
-  background-color: #1c202e;
+  background-color: #22262c;
   background-image:
-    linear-gradient(45deg, #262b3b 25%, transparent 25%, transparent 75%, #262b3b 75%),
-    linear-gradient(45deg, #262b3b 25%, transparent 25%, transparent 75%, #262b3b 75%);
+    linear-gradient(45deg, #2b3037 25%, transparent 25%, transparent 75%, #2b3037 75%),
+    linear-gradient(45deg, #2b3037 25%, transparent 25%, transparent 75%, #2b3037 75%);
   background-size: 14px 14px;
   background-position: 0 0, 7px 7px;
 }
@@ -71,7 +88,7 @@ dialog {
 }
 
 dialog::backdrop {
-  background: rgb(17 19 28 / 0.75);
+  background: rgb(0 0 0 / 0.72);
 }
 
 @media (prefers-reduced-motion: reduce) {

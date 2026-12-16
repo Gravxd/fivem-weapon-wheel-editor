@@ -260,7 +260,7 @@ export function WeaponWheelTool() {
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-line bg-surface px-4 py-3">
         <div className="min-w-0 flex-1">
           <p className="truncate font-mono text-xs text-foreground">
-            {summary.fileName}{dirty ? <span className="text-tertiary"> •</span> : null}
+            {summary.fileName}{dirty ? <span className="text-accent"> •</span> : null}
           </p>
           <p className="mt-1 text-xs text-muted">
             {formatBytes(summary.fileBytes)}{summary.ytdName ? ` · ${summary.ytdName}` : ''}
@@ -315,7 +315,7 @@ export function WeaponWheelTool() {
               className={cn(
                 'rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors',
                 filter === each.id
-                  ? 'border-accent/50 bg-accent-dim text-tertiary'
+                  ? 'border-accent/50 bg-accent-dim text-accent'
                   : 'border-line bg-surface-2 text-muted hover:border-line-bright hover:text-foreground',
               )}
             >
